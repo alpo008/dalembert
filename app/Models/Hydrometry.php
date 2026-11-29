@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Carbon\Carbon;
 use App\Models\TuyaThermometer;
+use App\Models\SiteSetting;
 
 class Hydrometry extends Model
 {
@@ -119,7 +120,12 @@ class Hydrometry extends Model
                     'max' => round(static::max('ice_thickness_ext'), 1)
                 ]
             ],
-            'tempUnit' => new TuyaThermometer()->unit('temp_current')
+            'tempUnit' => new TuyaThermometer()->unit('temp_current'),
+            'display' => [
+                'temperature' => SiteSetting::getValueByKey('display_water_temperature'),
+                'level' => SiteSetting::getValueByKey('display_water_level'),
+                'thickness' => SiteSetting::getValueByKey('display_ice_thickness')
+            ]
         ];
     }
 }

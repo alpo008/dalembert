@@ -254,7 +254,7 @@
           </div>
         </div>
 
-        <div class="temp-box" v-else>
+        <div class="temp-box" v-if="$store.getters.currentIceThickness !== null">
           <div class="link-icon-left chart-link pt-l-4" 
             style="top:-25px; left:0;" 
             @click="showChart('ice_thickness')" 

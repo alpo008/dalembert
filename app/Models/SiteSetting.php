@@ -15,4 +15,12 @@ class SiteSetting extends Model
      * @var array
      */
     protected $fillable = ['key', 'value', 'locale', 'comment'];
+
+    public static function getValueByKey(string $key, string $locale = 'en')
+    {
+        if ($setting = self::where('key', $key)->where('locale', $locale)->first()) {
+            return $setting->value;
+        }
+        return null;
+    }
 }
