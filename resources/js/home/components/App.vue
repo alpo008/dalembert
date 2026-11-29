@@ -20,7 +20,7 @@
       <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
   </div>
 
-  <nav class="navbar navbar-expand-lg navbar-dark bg-with-gradient navbar-pos-absolute">
+  <nav class="navbar navbar-expand-lg navbar-dark bg-with-gradient fixed-top">
     <div class="container-fluid">
       <button class="navbar-toggler" 
         type="button" 

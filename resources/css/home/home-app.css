@@ -29,7 +29,15 @@
   .link-grey:hover {
     color: #323232;
   }
-
+  .link-blue {
+    color: #38bdf8;
+  }
+  .link-blue:hover {
+    color: #60a5fa;
+  }
   .text-justify {
     text-align: justify;
+  }
+  .pre-line {
+    white-space: pre-line;
   }
