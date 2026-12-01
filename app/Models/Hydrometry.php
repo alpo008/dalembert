@@ -42,8 +42,18 @@ class Hydrometry extends Model
         $tz = config('app.timezone');
         $today = static::where
             ('created_at', 'like', Carbon::now($tz)->format('Y-m-d') . '%')->first();
-        $latest = static::whereNotNull('level_headwater_iv')->orWhereNotNull('level_local')
-            ->orderBy('created_at', 'DESC')->first();
+
+        $fields = new self()->getFillable();
+        $latest = [];
+        foreach ($fields as $parameter) {
+            $entry = static::whereNotNull($parameter)
+            ->orderBy('created_at', 'DESC')
+            ->first();
+            if ($entry instanceof self) {
+                $latest[$parameter] = $entry->$parameter;
+                $latest[$parameter . '_date'] = $entry->updated_at ?? $entry->created_at;
+            }
+        }
         $yesterday = static::where
             ('created_at', 'like', Carbon::yesterday($tz)->format('Y-m-d') . '%')->first();
         $weekAgo = static::where
