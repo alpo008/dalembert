@@ -2,6 +2,7 @@ import moment from "moment/dist/moment";
 export default {
 	state : {
     current: null,
+    latest: null,
     history: null,
     updatedAt: null,
     stats: [],
@@ -34,6 +35,7 @@ export default {
       state.nplRelative = payload?.nplRelative ?? null;
       state.units.temp = payload?.tempUnit ?? null;
       state.display = payload?.display ?? null;
+      state.latest = payload?.latest ?? null;
     }
 	},
 	actions : {
@@ -53,13 +55,59 @@ export default {
       return getters.findOrFail(state, 'current.level_headwater_iv') ?? 
         (getters.findOrFail(state, 'current.level_local') ?? 0) / 100;
     },
+    latestWaterLevel(state, getters) {
+      return getters.findOrFail(state, 'latest.level_headwater_iv') ?? 
+        (getters.findOrFail(state, 'latest.level_local') ?? 0) / 100;
+    },
+    waterLevel(state, getters) {
+      return getters.currentWaterLevel ? getters.curentWaterLevel : getters.latestWaterLevel;
+    },
+    waterLevelDate(state, getters) {
+      let updatedAt;
+       if(getters.currentWaterLevel) {
+        updatedAt = getters.findOrFail(state, 'current.updated_at');
+       } else {
+        if(getters.findOrFail(state, 'latest.level_headwater_iv')) {
+          updatedAt = findOrFail(state, 'latest.level_headwater_iv_date');
+        } else {
+          if(getters.findOrFail(state, 'latest.level_local')) {
+            updatedAt = findOrFail(state, 'latest.level_local_date');
+          }
+        }
+       }
+      if(typeof updatedAt === 'string') {
+        updatedAt = moment(updatedAt).format("DD.MM");
+      }
+      return updatedAt;
+    },
     currentIceThicknessLocal(state, getters) {
       return getters.findOrFail(state, 'current.ice_thickness_local') ?? 
         getters.findOrFail(state, 'latest.ice_thickness_local');
     },
+    iceThicknessLocalDate(state, getters) {
+      let updatedAt =  getters.findOrFail(state, 'current.ice_thickness_local') ?  
+        getters.findOrFail(state, 'current.updated_at') : 
+        (getters.findOrFail(state, 'latest.ice_thickness_local') ?
+          getters.findOrFail(state, 'latest.ice_thickness_local_date') : null);
+        if(typeof updatedAt === 'string') {
+          updatedAt = moment(updatedAt).format("DD.MM");
+        }
+        return updatedAt;
+    },
     currentIceThicknessExternal(state, getters) {
       return getters.findOrFail(state, 'current.ice_thickness_ext') ?? 
         getters.findOrFail(state, 'latest.ice_thickness_ext');
+    },
+    iceThicknessExternalDate(state, getters) {
+      let updatedAt =  getters.findOrFail(state, 'current.ice_thickness_ext') ?  
+        getters.findOrFail(state, 'current.updated_at') : 
+        (getters.findOrFail(state, 'latest.ice_thickness_ext') ?
+          getters.findOrFail(state, 'latest.ice_thickness_ext_date') : null
+        );
+        if(typeof updatedAt === 'string') {
+          updatedAt = moment(updatedAt).format("DD.MM");
+        }
+        return updatedAt;
     },
     currentTurbulence(state, getters) {
       return getters.findOrFail(state, 'current.turbulence');

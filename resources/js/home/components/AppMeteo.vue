@@ -319,6 +319,9 @@
         <div class="temp-box">
           <div class="text-small" v-if="$store.getters.currentIceThicknessLocal > 0">
             {{ $store.getters.t('Measured') }}
+            <div style="display:inline-block;" v-if="$store.getters.iceThicknessLocalDate">
+              ( {{ $store.getters.iceThicknessLocalDate }} )
+            </div>
           </div>
           <div class="wx_parameter" v-if="$store.getters.currentIceThicknessLocal > 0">
             {{ $store.getters.currentIceThicknessLocal }} 
@@ -328,6 +331,9 @@
           </div>
           <div class="text-small" v-if="$store.getters.currentIceThicknessExternal > 0">
             {{ $store.getters.t('Third party thickness') }}
+            <div style="display:inline-block;" v-if="$store.getters.iceThicknessExternalDate">
+              ( {{ $store.getters.iceThicknessExternalDate }} )
+            </div>
           </div>
           <div class="wx_parameter" v-if="$store.getters.currentIceThicknessExternal > 0">
             {{ $store.getters.currentIceThicknessExternal }}  
@@ -336,7 +342,7 @@
             </span>
           </div>
         </div>
-        <div class="temp-box align-center ml-4">
+        <div class="temp-box ml-4">
           <div class="text-small space-between" style="height:2em;" 
             v-if="$store.getters.dailyChange('ice_thickness') !== null"
           >
@@ -362,9 +368,6 @@
             </span>
           </div>
         </div>
-      </div>
-      <div class="text-small text-white-blue text-bolder">
-        {{ $store.getters.t('Updated') }} : {{ $store.getters.hydrometryUpdatedAt }}
       </div>
     </div>
   </div>
