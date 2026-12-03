@@ -1,6 +1,6 @@
 <template>
   {{ $store.getters.t('Updated at') }} {{ updated_at }}
-  <div class="wrapper_meteo" v-if="!!$store.getters.currentWeather && !chartMode">
+  <div class="weather-grid" v-if="!!$store.getters.currentWeather && !chartMode">
     <div class="params_block_wrapper">
       <div class="params_block">
         <div class="temp-box">
@@ -211,14 +211,16 @@
       </div>
     </div>
 
-    <div class="params_block_wrapper" v-if="showHydrometry">
+    <div class="params_block_wrapper" 
+      v-if="showHydrometry('temperature') || showHydrometry('level')"
+    >
       <div class="text-small text-white-blue text-bolder"
           style="position:relative;top:20px;" 
       >
         {{ $store.getters.t('Water') }} 
       </div>
       <div class="params_block">
-        <div class="temp-box" v-if="$store.getters.currentWaterTemperature !== null">
+        <div class="temp-box" v-if="showHydrometry('temperature')">
           <div class="link-icon-left chart-link pt-l-4"
             style="top:-25px; left: 0;" 
             @click="showChart('water_temperature')" 
@@ -228,7 +230,7 @@
           <div class="text-small">
             {{ $store.getters.t('Temperature') }}
           </div>
-          <div class="wx_parameter">
+          <div class="wx_parameter" v-if="$store.getters.currentWaterTemperature !== null">
             {{ $store.getters.currentWaterTemperature }}
             <span class="text-unit">
               {{ $store.getters.t($store.getters.hydrometryUnit('temp')) }}
@@ -254,43 +256,7 @@
           </div>
         </div>
 
-        <div class="temp-box" v-if="$store.getters.currentIceThickness !== null">
-          <div class="link-icon-left chart-link pt-l-4" 
-            style="top:-25px; left:0;" 
-            @click="showChart('ice_thickness')" 
-            :title="$store.getters.t('Show chart')"
-          >
-          </div>
-          <div class="text-small">
-            {{ $store.getters.t('Ice thickness') }}
-          </div>
-          <div class="wx_parameter">
-            {{ $store.getters.currentIceThickness }}
-            <span class="text-unit">
-              {{ $store.getters.t($store.getters.hydrometryUnit('ice_thickness')) }}
-            </span>
-          </div>
-          <div class="text-small" v-if="$store.getters.dailyChange('ice_thickness') !== null">
-            {{ $store.getters.t('Per day') }}
-            <span class="text-green">
-              {{ signVal($store.getters.dailyChange('ice_thickness')) }} {{ $store.getters.t($store.getters.hydrometryUnit('ice_thickness')) }}
-            </span>
-          </div>
-          <div class="text-small" v-if="$store.getters.weeklyChange('ice_thickness') !== null">
-            {{ $store.getters.t('Per week') }}
-            <span class="text-green">
-              {{ signVal($store.getters.weeklyChange('ice_thickness')) }} {{ $store.getters.t($store.getters.hydrometryUnit('ice_thickness')) }}
-            </span>
-          </div>
-          <div class="text-small" v-if="$store.getters.monthlyChange('ice_thickness') !== null">
-            {{ $store.getters.t('Per month') }}
-            <span class="text-green">
-              {{ signVal($store.getters.monthlyChange('ice_thickness')) }} 
-              {{ $store.getters.t($store.getters.hydrometryUnit('ice_thickness')) }}
-            </span>
-          </div>
-        </div>
-        <div class="temp-box">
+        <div class="temp-box" v-if="showHydrometry('level')">
           <div class="link-icon-right chart-link pt-l-4"
             style="top:-25px;"  
             @click="showChart('water_level')" 
@@ -300,13 +266,13 @@
           <div class="text-small">
             {{ $store.getters.t('Level') }}
           </div>
-          <div class="wx_parameter">
+          <div class="wx_parameter" v-if="!!$store.getters.nplRelative">
             {{ signVal($store.getters.nplRelative) }}
             <span class="text-unit">
               {{ $store.getters.t($store.getters.hydrometryUnit('level')) }}
             </span>
           </div>
-          <div class="text-small" v-if="$store.getters.dailyChange('level') !== null">
+          <div class="text-small" v-if="!!$store.getters.currentWaterLevel">
             {{ $store.getters.t('Abs headwater') }}
             <span class="text-green">
               {{ $store.getters.t($store.getters.currentWaterLevel) }}
@@ -329,6 +295,70 @@
             {{ $store.getters.t('Per month') }}
             <span class="text-green">
               {{ signVal($store.getters.monthlyChange('level')) }} {{ $store.getters.t($store.getters.hydrometryUnit('level')) }}
+            </span>
+          </div>
+        </div>
+      </div>
+      <div class="text-small text-white-blue text-bolder">
+        {{ $store.getters.t('Updated') }} : {{ $store.getters.hydrometryUpdatedAt }}
+      </div>
+    </div>
+
+    <div class="params_block_wrapper" 
+      v-if="showHydrometry('thickness')"
+    >
+      <div class="link-icon-left chart-link pt-l-4" 
+        @click="showChart('ice_thickness')" 
+        :title="$store.getters.t('Show chart')"
+      >
+      </div>
+      <div class="text-small text-white-blue text-bolder">
+        {{ $store.getters.t('Ice thickness') }} 
+      </div>
+      <div class="params_block">
+        <div class="temp-box">
+          <div class="text-small" v-if="$store.getters.currentIceThicknessLocal > 0">
+            {{ $store.getters.t('Measured') }}
+          </div>
+          <div class="wx_parameter" v-if="$store.getters.currentIceThicknessLocal > 0">
+            {{ $store.getters.currentIceThicknessLocal }} 
+            <span class="text-unit">
+              {{ $store.getters.t($store.getters.hydrometryUnit('ice_thickness')) }}
+            </span>
+          </div>
+          <div class="text-small" v-if="$store.getters.currentIceThicknessExternal > 0">
+            {{ $store.getters.t('Third party thickness') }}
+          </div>
+          <div class="wx_parameter" v-if="$store.getters.currentIceThicknessExternal > 0">
+            {{ $store.getters.currentIceThicknessExternal }}  
+            <span class="text-unit">
+              {{ $store.getters.t($store.getters.hydrometryUnit('ice_thickness')) }}
+            </span>
+          </div>
+        </div>
+        <div class="temp-box align-center ml-4">
+          <div class="text-small space-between" style="height:2em;" 
+            v-if="$store.getters.dailyChange('ice_thickness') !== null"
+          >
+            {{ $store.getters.t('Per day') }} <span class="text-green">
+              {{ signVal($store.getters.dailyChange('ice_thickness')) }} 
+              {{ $store.getters.t($store.getters.hydrometryUnit('ice_thickness')) }}
+            </span>
+          </div>
+          <div class="text-small space-between" style="height:2em;" 
+            v-if="$store.getters.weeklyChange('ice_thickness') !== null"
+          >
+            {{ $store.getters.t('Per week') }} <span class="text-green">
+              {{ signVal($store.getters.weeklyChange('ice_thickness')) }} 
+              {{ $store.getters.t($store.getters.hydrometryUnit('ice_thickness')) }}
+            </span>
+          </div>
+          <div class="text-small space-between" style="height:2em;" 
+            v-if="$store.getters.monthlyChange('ice_thickness') !== null"
+          >
+            {{ $store.getters.t('Per month') }} <span class="text-green">
+              {{ signVal($store.getters.monthlyChange('ice_thickness')) }}
+              {{ $store.getters.t($store.getters.hydrometryUnit('ice_thickness')) }}
             </span>
           </div>
         </div>
@@ -430,6 +460,12 @@
       },
       signVal(val) {
         return val > 0 ? '+' + val : val;
+      },
+      showHydrometry(param) {
+        let displayParam = this.$store.getters.findOrFail(
+          this.$store.getters.displayHydrometrySettings, param 
+        );
+        return displayParam === '1';
       }
     },
     computed: {
@@ -441,47 +477,11 @@
           hour12: false
         });
       },
-      showHydrometry() {
-        return this.$store.getters.currentWaterTemperature ||
-          this.$store.getters.currentWaterLevel ||
-          this.$store.getters.currentIceThickness;
-      }
     }
   }
 </script>
 
 <style scoped>
-/*  html, body {
-      margin: 0;
-      padding: 0;
-  }
-
-  body {
-      font-family: 'Roboto', sans-serif;
-      background-color: #f8fafa;
-      color: #333;
-  }
-
-  .container {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 2rem;
-  }
-
-  .header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 2rem;
-  }
-
-  .header h1 {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 2.5rem;
-      color: #2b6cb0;
-      margin: 0;
-  }
-*/
   .weather {
       text-align: center;
       margin: 2px;
@@ -500,6 +500,22 @@
       margin-block-start: 0.3rem;
       cursor: pointer;
       min-height:32px;
+  }
+
+  .weather-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+    gap: 6px;
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 2px;
+    background-image: radial-gradient(circle, #4A4A4A 0%, #414151 70%, #0D0D0D 100%);
+  }
+
+  .weather-grid > .params_block {
+    min-width: 0; /* Защита от вылезания за правый край на узком экране */
+    width: 100%;
   }
 
   .wrapper_meteo {

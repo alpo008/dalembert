@@ -7,11 +7,12 @@ export default {
     stats: [],
     units: {
       level: 'CM',
-      ice_thickness: 'mm'
+      ice_thickness: 'CM'
     },
     perDay: null,
     perMonth: null,
     perWeek: null,
+    display: null
 	},
 	mutations : {
     setHydrometry(state, payload) {
@@ -32,6 +33,7 @@ export default {
       state.perMonth = payload?.perMonth ?? null;
       state.nplRelative = payload?.nplRelative ?? null;
       state.units.temp = payload?.tempUnit ?? null;
+      state.display = payload?.display ?? null;
     }
 	},
 	actions : {
@@ -39,6 +41,9 @@ export default {
 	getters: {
     currentHydrometry(state) {
       return state.current;
+    },
+    displayHydrometrySettings(state) {
+      return state.display;
     },
     currentWaterTemperature(state, getters) {
       return getters.findOrFail(state, 'current.temp_local') ?? 
@@ -48,9 +53,13 @@ export default {
       return getters.findOrFail(state, 'current.level_headwater_iv') ?? 
         (getters.findOrFail(state, 'current.level_local') ?? 0) / 100;
     },
-    currentIceThickness(state, getters) {
+    currentIceThicknessLocal(state, getters) {
       return getters.findOrFail(state, 'current.ice_thickness_local') ?? 
-        (getters.findOrFail(state, 'current.ice_thickness_ext') ?? null);
+        getters.findOrFail(state, 'latest.ice_thickness_local');
+    },
+    currentIceThicknessExternal(state, getters) {
+      return getters.findOrFail(state, 'current.ice_thickness_ext') ?? 
+        getters.findOrFail(state, 'latest.ice_thickness_ext');
     },
     currentTurbulence(state, getters) {
       return getters.findOrFail(state, 'current.turbulence');
@@ -172,19 +181,28 @@ export default {
         'labels':labels,
         'datasets': [
           {
-            data: extThicknessDataset,
-            label: getters.t('Third party thickness') + ', ' + getters.t('mm'),  
-            borderColor: 'rgb(141, 172, 45)', 
-            backgroundColor: 'rgba(141, 172, 45, 0.3)',
-            pointRadius: 3,
-            spanGaps: true
+            data: localThicknessDataset,
+            label: getters.t('Measured thickness') + ', ' + getters.t('mm'),   
+            borderColor: '#a78bfa',
+            backgroundColor: 'transparent',
+            fill: false,
+            borderWidth: 2.5,
+            tension: 0.3,
+            pointRadius: 0,
+            pointHoverRadius: 5,
+            spanGaps: 1000 * 60 * 60 * 72 
           },
           {
-            data: localThicknessDataset,
-            label: getters.t('Measured thickness') + ', ' + getters.t('mm'),  
-            borderColor: 'rgba(250, 235, 215, 0.3)', 
-            backgroundColor: 'rgba(250, 235, 215, 0.2)',
-            pointRadius: 3,
+            data: extThicknessDataset,
+            label: getters.t('Third party thickness') + ', ' + getters.t('mm'),  
+            borderColor: '#38bdf8',               // Яркий небесно-голубой
+            backgroundColor: 'rgba(56, 189, 248, 0.14)',
+            fill: true,                           // Заливка только у основного графика
+            borderWidth: 2,
+            borderDash: [6, 4],
+            tension: 0.3,
+            pointRadius: 0,
+            pointHoverRadius: 5,
             spanGaps: true
           }
         ]
