@@ -35,6 +35,15 @@
       ></v-text-field>
       <span v-else>{{ item.raw.ice_thickness_local }}</span>
     </template>
+    <template v-slot:item.ice_thickness_ext="{ item }">
+      <v-text-field
+        v-if="item.raw.id === tableItemEditable"
+        v-model="item.raw.ice_thickness_ext"
+        density="compact"
+        hide-details
+      ></v-text-field>
+      <span v-else>{{ item.raw.ice_thickness_ext }}</span>
+    </template>
     <template v-slot:item.turbulence="{ item }">
       <v-text-field
         v-if="item.raw.id === tableItemEditable"
@@ -116,6 +125,11 @@
             title: this.$t('Ice thickness'),
             align: 'left',
             key: 'ice_thickness_local'
+          },
+          {
+            title: this.$t('Third party thickness'),
+            align: 'left',
+            key: 'ice_thickness_ext'
           },
           {
             title: this.$t('Turbulence'),
