@@ -126,7 +126,7 @@
       <div class="text-small text-white-blue text-bolder">
         {{ $store.getters.t('Wind') }}
       </div>
-      <div class="params_block">
+      <div class="params_block no-wrap">
         <div class="temp-box">
           <div class="text-small">
             {{ $store.getters.t('Speed') }}
@@ -342,7 +342,11 @@
             </span>
           </div>
         </div>
-        <div class="temp-box ml-4">
+        <div class="temp-box ml-4 content-center"
+          v-if="$store.getters.dailyChange('ice_thickness') ||
+                $store.getters.weeklyChange('ice_thickness') ||
+                $store.getters.monthlyChange('ice_thickness')"
+        >
           <div class="text-small space-between" style="height:2em;" 
             v-if="$store.getters.dailyChange('ice_thickness') !== null"
           >
@@ -510,7 +514,6 @@
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
     gap: 6px;
     width: 100%;
-    max-width: 1400px;
     margin: 0 auto;
     padding: 2px;
     background-image: radial-gradient(circle, #4A4A4A 0%, #414151 70%, #0D0D0D 100%);
@@ -541,6 +544,10 @@
       margin: 0 1px;
       justify-content: space-between;
       flex-grow: 1;
+  }
+
+  .no-wrap {
+    flex-wrap: nowrap!important;
   }
 
   .temp-box {
@@ -591,6 +598,10 @@
   .space-between {
       display: flex;
       justify-content: space-between;
+  }
+
+  .content-center {
+    align-content: center;
   }
 
   .ml20 {

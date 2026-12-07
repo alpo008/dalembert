@@ -73,7 +73,7 @@
   <div class="pt-70 mh-85" v-if="$store.getters.configIsReady">
     <router-view></router-view>
   </div>
-    <footer class="py-1 bg-with-gradient">
+    <footer class="py-1 fixed-bottom bg-with-gradient">
       <div>
         <div class="marquee-container">
           <div

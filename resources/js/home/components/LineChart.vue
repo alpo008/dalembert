@@ -96,17 +96,16 @@
               },
               grid: {
                 color: (ctx) => {
-                  if (ctx.tick && ctx.tick.value === 7) {
+                  if (ctx.tick && ctx.tick.value === 8) {
                     return 'rgba(245, 158, 11, 0.55)'; // Сигнальный янтарный (или 'rgba(244, 63, 94, 0.5)' для красного)
                   }
                   return 'rgba(255, 255, 255, 0.08)';
                 },
-                lineWidth: (ctx) => (ctx.tick && ctx.tick.value === 7 ? 1.5 : 1)
+                lineWidth: (ctx) => (ctx.tick && ctx.tick.value === 8 ? 1.5 : 1)
               }
             };
           break;
         }
-
         return options;
       }
     }

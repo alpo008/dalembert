@@ -6,12 +6,13 @@
   }
   .pt-70 {
     padding-top: 70px!important;
+    padding-bottom: 32px;
   }
   .mh-50 {
     min-height: 50vh;
   }
   .mh-85 {
-    min-height: calc(100vh - 48px);
+    min-height: calc(100vh - 32px);
   }
   .mr-8 {
     margin-right: 8px;

@@ -42,7 +42,6 @@ class Hydrometry extends Model
         $tz = config('app.timezone');
         $today = static::where
             ('created_at', 'like', Carbon::now($tz)->format('Y-m-d') . '%')->first();
-
         $fields = new self()->getFillable();
         $latest = [];
         foreach ($fields as $parameter) {
@@ -136,6 +135,7 @@ class Hydrometry extends Model
                 'level' => SiteSetting::getValueByKey('display_water_level'),
                 'thickness' => SiteSetting::getValueByKey('display_ice_thickness')
             ]
+            //'test' => Carbon::make($latest['level_headwater_iv_date'])->format('Y-m-d H:i:s')
         ];
     }
 }

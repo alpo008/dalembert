@@ -21,7 +21,7 @@
         <div class="card bg-dark text-white sticker-link" @click="showSticker(sticker.id)">
           <img :src="previewPath(sticker.id)" class="card-img" alt="...">
           <div class="card-img-overlay text-center align-content-center">
-            <h5 class="card-title">{{ sticker.contact_name }}</h5>
+            <h5 class="card-title text-contrast">{{ sticker.contact_name }}</h5>
           </div>
         </div>
       </div>
@@ -94,5 +94,8 @@
   }
   .bg-light-gray {
     background-color: #ececec;
+  }
+  .text-contrast {
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.95), 0 0 2px rgba(0, 0, 0, 1);
   }
 </style>

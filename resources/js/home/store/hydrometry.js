@@ -238,7 +238,7 @@ export default {
             tension: 0.3,
             pointRadius: 0,
             pointHoverRadius: 5,
-            spanGaps: 1000 * 60 * 60 * 72 
+            spanGaps: true 
           },
           {
             data: extThicknessDataset,
