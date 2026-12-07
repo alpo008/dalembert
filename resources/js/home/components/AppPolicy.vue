@@ -1,8 +1,9 @@
 <template>
   <GoBack />
   <div class="alert mt-4">
-    <div class="row mb-3" ref="rootDiv"></div>
+    <div class="row mb-3" v-html="html"></div>
   </div>
+  <GoBack />
 </template>
 <script>
   import GoBack from "./GoBack.vue"
@@ -24,9 +25,9 @@
         });
         this.html = this.$store.getters.getContentByKey('policy:html');
       }
-      this.$refs.rootDiv.insertAdjacentHTML('beforeend', 
+/*      this.$refs.rootDiv.insertAdjacentHTML('beforeend', 
         this.html
-      );
+      );*/
     },
     methods: {
     },

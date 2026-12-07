@@ -8,6 +8,9 @@
     padding-top: 70px!important;
     padding-bottom: 32px;
   }
+  .mh-24 {
+    min-height: 24px;
+  }
   .mh-50 {
     min-height: 50vh;
   }
