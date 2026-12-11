@@ -230,7 +230,7 @@ export default {
         'datasets': [
           {
             data: localThicknessDataset,
-            label: getters.t('Measured thickness') + ', ' + getters.t('mm'),   
+            label: getters.t('Measured thickness') + ', ' + getters.t(state.units.ice_thickness),   
             borderColor: '#a78bfa',
             backgroundColor: 'transparent',
             fill: false,
@@ -242,7 +242,7 @@ export default {
           },
           {
             data: extThicknessDataset,
-            label: getters.t('Third party thickness') + ', ' + getters.t('mm'),  
+            label: getters.t('Third party thickness') + ', ' + getters.t(state.units.ice_thickness),  
             borderColor: '#38bdf8',               // Яркий небесно-голубой
             backgroundColor: 'rgba(56, 189, 248, 0.14)',
             fill: true,                           // Заливка только у основного графика

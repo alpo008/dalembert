@@ -33,6 +33,10 @@
       chartOptions() {
         // Глубокая копия: гарантирует, что defaultChartOptions никогда не мутируется!
         const options = structuredClone(defaultChartOptions);
+        options.scales.x.ticks.callback = function(value) {
+          const label = this.getLabelForValue(value);
+          return label ? label.split(' ')[0] : '';
+        }
 
         switch(this.type) {
           case 'pressure':
